@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pawboost-ml"
+version = "0.1.0"
+description = "PawBoost ML: adoption-speed + photo-appeal models for the PetFinder.my AI Fur Good hackathon"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["ml"]

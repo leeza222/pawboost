@@ -1,0 +1,277 @@
+{
+  "features": [
+    "Type",
+    "Age",
+    "Breed1",
+    "Breed2",
+    "Gender",
+    "Color1",
+    "Color2",
+    "Color3",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "Quantity",
+    "Fee",
+    "State",
+    "PhotoAmt",
+    "VideoAmt",
+    "is_mixed",
+    "pure_breed",
+    "two_breeds",
+    "n_colors",
+    "fee_per_pet",
+    "age_years_lt1",
+    "desc_len",
+    "desc_words",
+    "desc_upper_ratio",
+    "desc_non_ascii_ratio",
+    "desc_exclaim",
+    "has_name",
+    "name_len",
+    "kw_free",
+    "kw_urgent",
+    "kw_vaccinat",
+    "kw_neuter",
+    "kw_spay",
+    "kw_toilet",
+    "kw_trained",
+    "kw_playful",
+    "kw_friendly",
+    "kw_cute",
+    "kw_active",
+    "kw_healthy",
+    "kw_rescue",
+    "kw_abandon",
+    "kw_adopt",
+    "kw_kitten",
+    "kw_puppy",
+    "img_pca_0",
+    "img_pca_1",
+    "img_pca_2",
+    "img_pca_3",
+    "img_pca_4",
+    "img_pca_5",
+    "img_pca_6",
+    "img_pca_7",
+    "img_pca_8",
+    "img_pca_9",
+    "img_pca_10",
+    "img_pca_11",
+    "img_pca_12",
+    "img_pca_13",
+    "img_pca_14",
+    "img_pca_15",
+    "img_pca_16",
+    "img_pca_17",
+    "img_pca_18",
+    "img_pca_19",
+    "img_pca_20",
+    "img_pca_21",
+    "img_pca_22",
+    "img_pca_23",
+    "img_pca_24",
+    "img_pca_25",
+    "img_pca_26",
+    "img_pca_27",
+    "img_pca_28",
+    "img_pca_29",
+    "img_pca_30",
+    "img_pca_31"
+  ],
+  "thresholds": [
+    0.3843734110661392,
+    2.085595695843082,
+    2.5237079745186115,
+    2.913458503162566
+  ],
+  "n_iter": 274,
+  "class_days": [
+    0.5,
+    4.0,
+    19.0,
+    60.0,
+    120.0
+  ],
+  "results": [
+    {
+      "model": "majority class (baseline)",
+      "qwk": 0.0,
+      "qwk_fold_std": 0.0,
+      "accuracy": 0.2799306342960048
+    },
+    {
+      "model": "logistic regression (deployable feats)",
+      "qwk": 0.3414420611402613,
+      "qwk_fold_std": 0.007350476877223186,
+      "accuracy": 0.3489628493296872
+    },
+    {
+      "model": "LightGBM, no image",
+      "qwk": 0.3719258832564303,
+      "qwk_fold_std": 0.021705049276464997,
+      "accuracy": 0.36777162675915426
+    },
+    {
+      "model": "LightGBM, deployable (SHIPPED)",
+      "qwk": 0.39952047384951694,
+      "qwk_fold_std": 0.026701168175957267,
+      "accuracy": 0.37284065897418794
+    },
+    {
+      "model": "LightGBM + Google NL/Vision (upper bound)",
+      "qwk": 0.3990824273083482,
+      "qwk_fold_std": 0.021921557735715927,
+      "accuracy": 0.3717067965050357
+    }
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      135,
+      156,
+      72,
+      47
+    ],
+    [
+      0,
+      1054,
+      1306,
+      471,
+      259
+    ],
+    [
+      0,
+      844,
+      1718,
+      866,
+      609
+    ],
+    [
+      0,
+      540,
+      1223,
+      814,
+      682
+    ],
+    [
+      0,
+      210,
+      876,
+      1107,
+      2004
+    ]
+  ],
+  "groups": {
+    "type": [
+      {
+        "type": "cat",
+        "n": "6861.0",
+        "qwk": "0.36451340804593135",
+        "mae_class": "0.9245008016324151"
+      },
+      {
+        "type": "dog",
+        "n": "8132.0",
+        "qwk": "0.41236720625957946",
+        "mae_class": "0.852803738317757"
+      }
+    ],
+    "age_bucket": [
+      {
+        "age_bucket": "<=3m",
+        "n": "7952.0",
+        "qwk": "0.30583096578868907",
+        "mae_class": "0.880658953722334"
+      },
+      {
+        "age_bucket": "4-12m",
+        "n": "4259.0",
+        "qwk": "0.32568574104613335",
+        "mae_class": "0.9079596149330829"
+      },
+      {
+        "age_bucket": "1-3y",
+        "n": "1824.0",
+        "qwk": "0.4326676238390801",
+        "mae_class": "0.8470394736842105"
+      },
+      {
+        "age_bucket": ">3y",
+        "n": "958.0",
+        "qwk": "0.4000985987851102",
+        "mae_class": "0.9008350730688935"
+      }
+    ],
+    "photos": [
+      {
+        "photos": "0",
+        "n": "341.0",
+        "qwk": "0.14726511138005238",
+        "mae_class": "0.8651026392961877"
+      },
+      {
+        "photos": "1-2",
+        "n": "5593.0",
+        "qwk": "0.3828798281093122",
+        "mae_class": "0.9134632576434829"
+      },
+      {
+        "photos": "3-5",
+        "n": "6539.0",
+        "qwk": "0.41416418855971115",
+        "mae_class": "0.8793393485242392"
+      },
+      {
+        "photos": "6+",
+        "n": "2520.0",
+        "qwk": "0.37354726002624306",
+        "mae_class": "0.8428571428571429"
+      }
+    ],
+    "fee": [
+      {
+        "fee": "free",
+        "n": "12663.0",
+        "qwk": "0.39079166100183904",
+        "mae_class": "0.8923635789307431"
+      },
+      {
+        "fee": "paid",
+        "n": "2330.0",
+        "qwk": "0.4440507696913416",
+        "mae_class": "0.8489270386266095"
+      }
+    ]
+  },
+  "top_features": {
+    "Age": 14330.3,
+    "Breed1": 10911.7,
+    "img_pca_4": 7343.6,
+    "img_pca_0": 4667.5,
+    "img_pca_5": 4658.1,
+    "Sterilized": 4051.0,
+    "img_pca_9": 3682.7,
+    "Quantity": 3168.8,
+    "img_pca_3": 3072.2,
+    "desc_upper_ratio": 2971.0,
+    "img_pca_2": 2472.6,
+    "img_pca_7": 2466.4,
+    "img_pca_15": 2361.3,
+    "img_pca_20": 2278.4,
+    "State": 2267.2,
+    "img_pca_22": 2137.0,
+    "is_mixed": 2132.5,
+    "img_pca_11": 2127.0,
+    "desc_len": 2019.0,
+    "img_pca_6": 1969.8,
+    "img_pca_18": 1799.2,
+    "img_pca_24": 1797.4,
+    "img_pca_17": 1776.3,
+    "img_pca_31": 1775.2,
+    "img_pca_12": 1760.9
+  }
+}
