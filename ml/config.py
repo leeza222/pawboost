@@ -6,8 +6,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-_KAGGLE_INPUT = Path("/kaggle/input/petfinder-ai-fur-good")
-ON_KAGGLE = _KAGGLE_INPUT.exists()
+ON_KAGGLE = Path("/kaggle/input").exists()
+
+
+def _find_kaggle_input() -> Path:
+    """Competition data mount differs across Kaggle versions; locate it by its sub-folder."""
+    for cand in (Path("/kaggle/input/petfinder-ai-fur-good"), Path("/kaggle/input/competitions/petfinder-ai-fur-good")):
+        if (cand / "petfinder-adoption-prediction").exists():
+            return cand
+    hits = sorted(Path("/kaggle/input").glob("**/petfinder-adoption-prediction"))
+    return hits[0].parent if hits else Path("/kaggle/input/petfinder-ai-fur-good")
+
+
+_KAGGLE_INPUT = _find_kaggle_input() if ON_KAGGLE else Path("/kaggle/input/petfinder-ai-fur-good")
 
 RAW = Path(os.environ.get("PAWBOOST_RAW", _KAGGLE_INPUT if ON_KAGGLE else ROOT / "data" / "raw"))
 PROCESSED = Path("/kaggle/working/processed") if ON_KAGGLE else ROOT / "data" / "processed"

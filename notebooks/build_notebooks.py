@@ -9,9 +9,12 @@ SETUP = """\
 # Setup: works locally (pip install -e .) and on Kaggle (attach the `pawboost-ml` code dataset)
 import sys, os
 from pathlib import Path
-for p in ["/kaggle/input/pawboost-ml", str(Path.cwd().parent)]:
-    if Path(p, "ml").exists() and p not in sys.path:
+_pats = ["*/ml/config.py", "*/*/ml/config.py", "*/*/*/ml/config.py", "*/*/*/*/ml/config.py"]  # shallow: skip image folders
+_cands = [str(Path.cwd().parent)] + [str(p.parent.parent) for pat in _pats for p in Path("/kaggle/input").glob(pat)]
+for p in _cands:
+    if Path(p, "ml", "config.py").exists() and p not in sys.path:
         sys.path.insert(0, p)
+        break
 import json, numpy as np, pandas as pd, matplotlib.pyplot as plt
 from ml import config as C
 print("data:", C.RAW, "| on Kaggle:", C.ON_KAGGLE)"""
@@ -74,7 +77,7 @@ pawp = nb([
     "oof = np.load(C.ARTIFACTS / 'pawp_oof.npy')\nplt.figure(figsize=(4.5, 4)); plt.scatter(df.Pawpularity, oof, s=3, alpha=0.3)\n"
     "plt.xlabel('true'); plt.ylabel('OOF prediction'); plt.plot([0, 100], [0, 100], 'k--', lw=1); plt.show()",
     "md:## Browser parity\n`ml.export_onnx` checks the ONNX graph against PyTorch (fp32 and int8) and LightGBM against ONNX. Its output is shown below.",
-    "from ml import export_onnx\nif not C.ON_KAGGLE:\n    export_onnx.main()",
+    "if not C.ON_KAGGLE:  # needs onnxmltools; the browser models in the repo come from this step\n    from ml import export_onnx\n    export_onnx.main()\nelse:\n    print('ONNX export + parity checks run in the repo: see README (python -I -m ml.export_onnx)')",
 ])
 
 nbf.write(adoption, HERE / "01_adoption_speed.ipynb")
