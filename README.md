@@ -2,6 +2,8 @@
 
 A digital fundraising toolkit for shelters and rescuers. It runs entirely in the browser, so hosting costs close to nothing.
 
+**Live demo:** https://leeza222.github.io/pawboost/
+
 - **Photo Coach** (premium feature): ranks a pet's photos by estimated appeal (a model trained on Pawpularity), suggests a crop and builds a shareable card. Pay what you want unlocks the HD card, and the money goes to the shelter.
 - **Sponsor a Pet**: predicts adoption speed (a model trained on Adoption Prediction), turns it into a cost-of-care ask, suggests profile changes and creates a sponsor link that needs no backend.
 - **Shelter view**: batch-scores a CSV of listings to decide which pets get sponsorship first.

@@ -12,7 +12,7 @@ page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
 page.on('pageerror', (e) => errors.push(String(e)))
 page.on('request', (r) => {
   const u = new URL(r.url())
-  if (!['localhost', '127.0.0.1'].includes(u.hostname) && u.protocol.startsWith('http')) external.add(u.host)
+  if (u.host !== new URL(base).host && u.protocol.startsWith('http')) external.add(u.host)
 })
 
 let failed = false
